@@ -43,10 +43,10 @@ public class ClientReader {
                 RabbitMQConfig.READ_EXCHANGE,
                 "",
                 props,
-                "READ_ALL".getBytes()
+                "READ_LAST".getBytes()
         );
 
-        System.out.println("READ_ALL request sent");
+        System.out.println("Read_last request sent");
 
         // wait safely for response
         latch.await();

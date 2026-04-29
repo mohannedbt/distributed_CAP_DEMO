@@ -1,5 +1,7 @@
 package gl2.example;
 
+import java.util.Scanner;
+
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.Connection;
 
@@ -12,24 +14,38 @@ public class ClientWriter {
 
         RabbitMQConfig.declareInfrastructure(channel);
 
-        String[] writes = {
-                "WRITE|7|Texte message7",
-                "WRITE|8|Texte message8",
-        };
+        Scanner scanner = new Scanner(System.in);
 
-        for (String w : writes) {
+        System.out.println("=== CLIENT WRITER ===");
+        System.out.println("Type 'exit' to stop");
+
+        while (true) {
+
+            System.out.print("\nEnter key: ");
+            String key = scanner.nextLine();
+
+            if (key.equalsIgnoreCase("exit"))
+                break;
+
+            System.out.print("Enter value: ");
+            String value = scanner.nextLine();
+
+            String message = "WRITE|" + key + "|" + value;
 
             channel.basicPublish(
                     RabbitMQConfig.WRITE_EXCHANGE,
                     "",
                     null,
-                    w.getBytes()
+                    message.getBytes()
             );
 
-            System.out.println("Sent -> " + w);
+            System.out.println("Sent -> " + message);
         }
 
+        scanner.close();
         channel.close();
         connection.close();
+
+        System.out.println("Writer stopped.");
     }
 }
